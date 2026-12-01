@@ -24,6 +24,7 @@ jobs:
         uses: docker/build-push-action@v7.4.0
         with:
           context: .
+          file: Containerfile
           platforms: linux/amd64
           push: false
           provenance: true
