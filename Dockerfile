@@ -24,7 +24,7 @@ RUN apk add --no-cache bind bind-tools            \
 
 COPY ./scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
 
-USER ${USER}
+USER 100
 EXPOSE 53/tcp 53/udp 8053/tcp 8053/udp
 
 ENTRYPOINT ["/bin/sh", "/usr/local/bin/entrypoint.sh"]
