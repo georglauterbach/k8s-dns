@@ -6,6 +6,15 @@ All notable changes to this project will be documented in this file. The format 
 
 > [!NOTE]
 >
+> Changes in this section have not been released yet.
+
+## [0.7.0] - 2026-12-06
+
+- **Updated**
+  - updated Alpine (base image) from 3.24 to 3.25
+  - update GitHub Actions
+- **Added**
+  - introduced template from [`georglauterbach/template`](https://github.com/georglauterbach/template)
 
 ## [0.6.1] - 2026-08-01
 
