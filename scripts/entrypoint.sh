@@ -9,7 +9,7 @@ if [ -f "${USER_PATCHES_FILE}" ]; then
   # shellcheck source=/dev/null
   . "${USER_PATCHES_FILE}"
 
-  if [ "$(type user_patches_main)" = 'user_patches_main is a function' ]; then
+  if [ "$(type user_patches_main || :)" = 'user_patches_main is a function' ]; then
     user-patches-main
   fi
 fi
