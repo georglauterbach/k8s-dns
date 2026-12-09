@@ -14,6 +14,15 @@ indent_size              = 2
 tab_width                = 2
 trim_trailing_whitespace = true
 
+# Put the shellcheck rules into the `[*]` section
+# so that rules apply to all files, even those
+# fed into shellcheck via stdin (e.g., by IDEs)
+shellcheck.enable=all
+shellcheck.extended-analysis=true
+shellcheck.external-sources=true
+shellcheck.source-path=SCRIPTDIR
+shellcheck.disable=SC2310,SC2312
+
 [*.sh]
 shell_variant            = posix
 binary_next_line         = true
