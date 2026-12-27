@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. The format 
 
 - **Changed**
   - `configuration/named.conf` now enables DNSSEC validation
+  - documented that a read-only root filesystem needs a writable volume at `/var/cache/named`
 - **Added**
   - CI starts the image and checks that `named` answers
   - Dependabot updates the base image again

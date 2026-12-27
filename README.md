@@ -40,7 +40,7 @@ If you want to provide a custom script that is run right before the `named` serv
 
 ## Container Settings
 
-`named` listens on port `8053` by default, for both UDP and TCP. You can run this container with a read-only root filesystem and as a non-root user.
+`named` listens on port `8053` by default, for both UDP and TCP. You can run this container as a non-root user. You can also use a read-only root filesystem if you mount a writable volume to `/var/cache/named` (e.g., an `emptyDir` in K8s or `--tmpfs /var/cache/named:mode=1777` with Docker and Podman).
 
 | Metric       | Value                           |
 | :----------: | :-----------------------------: |
