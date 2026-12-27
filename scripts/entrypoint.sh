@@ -1,5 +1,7 @@
 #! /bin/sh
 
+# Sources the optional user script, checks the configuration and starts `named`
+
 set -e -u
 
 NAMED_MAIN_CONFIGURATION_FILE=${NAMED_MAIN_CONFIGURATION_FILE:-/etc/bind/named.conf}
@@ -10,7 +12,7 @@ if [ -f "${USER_PATCHES_FILE}" ]; then
   . "${USER_PATCHES_FILE}"
 
   if [ "$(type user_patches_main || :)" = 'user_patches_main is a function' ]; then
-    user-patches-main
+    user_patches_main
   fi
 fi
 

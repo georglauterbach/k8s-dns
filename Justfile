@@ -5,11 +5,11 @@ set dotenv-load    := false
 
 IMAGE_NAME         := "k8s-dns"
 IMAGE_TAG          := `git describe --exact-match --tags 2>/dev/null || echo 'edge'`
-BUILD_VSC_REVISION := `git rev-parse HEAD`
+VCS_REVISION       := `git rev-parse HEAD`
 
 # Build the container image
 @build:
-    podman build --tag {{IMAGE_NAME}}:{{IMAGE_TAG}} --build-arg BUILD_VSC_REVISION={{BUILD_VSC_REVISION}} --build-arg BUILD_VCS_VERSION={{IMAGE_TAG}} .
+    podman build --tag {{IMAGE_NAME}}:{{IMAGE_TAG}} --build-arg VCS_REVISION={{VCS_REVISION}} --build-arg VCS_VERSION={{IMAGE_TAG}} .
 
 # Run the container image
 [positional-arguments]

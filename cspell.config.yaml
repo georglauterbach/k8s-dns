@@ -10,6 +10,7 @@ dictionaries:
   - en_US
   - softwareTerms
   - bash # `.editorconfig` always contains ShellCheck settings
+  - docker
 
 words:
   - allowlist

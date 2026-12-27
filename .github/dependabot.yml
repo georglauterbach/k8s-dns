@@ -10,3 +10,12 @@ updates:
       interval: monthly
     assignees: [ georglauterbach ]
     labels: [ area::ci ]
+
+  - package-ecosystem: docker
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    assignees: [ georglauterbach ]
+    labels: [ area::code ]

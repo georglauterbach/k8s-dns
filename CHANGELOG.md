@@ -8,6 +8,17 @@ All notable changes to this project will be documented in this file. The format 
 >
 > Changes in this section have not been released yet.
 
+- **Changed**
+  - `configuration/named.conf` now enables DNSSEC validation
+- **Added**
+  - CI starts the image and checks that `named` answers
+  - Dependabot updates the base image again
+- **Fixed**
+  - the image contains the default `named.conf` again
+  - `user_patches_main` is now called when the user script defines it
+  - the image label `org.opencontainers.image.revision` now contains the commit
+  - changes to `Containerfile` on `main` now trigger a build
+
 ## [0.7.0] - 2026-12-06
 
 - **Updated**
@@ -35,6 +46,22 @@ All notable changes to this project will be documented in this file. The format 
 - **Removed**
   - removed packages `bash` & `tz-data` from image
   - removed time zone setup from image
+
+## [0.5.0] - 2025-06-02
+
+- **Updated**
+  - updated Alpine (base image) from 3.21 to 3.22
+
+## [0.4.0] - 2025-05-19
+
+- **Updated**
+  - updated Alpine (base image) from 3.20 to 3.21
+  - updated workflows and their runners (Ubuntu 24.04)
+
+## [0.3.0] - 2024-05-28
+
+- **Updated**
+  - updated Alpine (base image) from 3.16 to 3.20
 
 ## [0.2.1] - 2022-11-24
 
@@ -66,3 +93,9 @@ All notable changes to this project will be documented in this file. The format 
 [0.1.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.1.0
 [0.2.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.2.0
 [0.2.1]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.2.1
+[0.3.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.3.0
+[0.4.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.4.0
+[0.5.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.5.0
+[0.6.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.6.0
+[0.6.1]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.6.1
+[0.7.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.7.0

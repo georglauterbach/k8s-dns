@@ -7,7 +7,7 @@ on: # yamllint disable-line rule:truthy
     branches:
       - main
     paths:
-      - Dockerfile
+      - Containerfile
       - scripts/**
       - configuration/**
     tags:
