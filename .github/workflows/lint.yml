@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run Linter
-        uses: georglauterbach/linter@v0.6.5
+        uses: georglauterbach/linter@v0.7.0
 
   spelling:
     name: Spelling
