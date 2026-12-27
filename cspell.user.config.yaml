@@ -1,2 +1,11 @@
 ---
-ignoreWords: []
+ignoreWords:
+  - buildx
+  - checkconf
+  - corefile
+  - dnssec
+  - dnswl
+  - dotenv
+  - nxdomain
+  - opencontainers
+  - spamhaus
