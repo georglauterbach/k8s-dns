@@ -12,6 +12,11 @@ on: # yamllint disable-line rule:truthy
       - scripts/**
       - configuration/**
 
+concurrency:
+  # `github.workflow` is the calling workflow when this one is called
+  group: build-image-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
