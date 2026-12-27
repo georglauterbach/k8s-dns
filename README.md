@@ -20,11 +20,11 @@ All workflows are using the tagging convention listed below. It is subsequently 
 
 ### User-Supplied Configuration
 
-Your base configuration can be mounted to `${NAMED_MAIN_CONFIGURATION_FILE}` (see [environment variable section](#named_main_configuration_file)). The entrypoint script will execute the `named` service and provide the aforementioned file as the configuration file. As a consequence, you can configure everything yourself. A default configuration can be found under [`configuration/named.conf`](configuration/named.conf) - this file is mounted to `${NAMED_MAIN_CONFIGURATION_FILE}` as a default.
+Your base configuration can be mounted to `${NAMED_MAIN_CONFIGURATION_FILE}` (see [environment variable section](#named_main_configuration_file)). The entrypoint script will execute the `named` service and provide the aforementioned file as the configuration file. As a consequence, you can configure everything yourself. A default configuration can be found under [`configuration/named.conf`](configuration/named.conf) - the image contains this file at `/etc/bind/named.conf`.
 
 ### Custom Script
 
-If you want to run a custom script before the DNS server is started, you can mount a script to `${USER_PATCHES_FILE}` (see [environment variable section](#user_patches_file)). This script will be sourced before the DNS server is started, if it is present. If you provide a function called `user_patches_-_main`, the function is called. This way, you can even adjust environment variables configured in the entrypoint script. Have a look at the [entrypoint script](./scripts/entrypoint.sh) to see which variables are declared and what you can adjust.
+If you want to run a custom script before the DNS server is started, you can mount a script to `${USER_PATCHES_FILE}` (see [environment variable section](#user_patches_file)). This script will be sourced before the DNS server is started, if it is present. If you provide a function called `user_patches_main`, the function is called. This way, you can even adjust environment variables configured in the entrypoint script. Have a look at the [entrypoint script](./scripts/entrypoint.sh) to see which variables are declared and what you can adjust.
 
 ### Environment Variables
 
@@ -40,7 +40,7 @@ If you want to provide a custom script that is run right before the `named` serv
 
 ## Container Settings
 
-`named` listens on port `8053` by default, for both UDP and TCP. You can run this container with a read-only root filesystem and as a non-root user.
+`named` listens on port `8053` by default, for both UDP and TCP. You can run this container as a non-root user. You can also use a read-only root filesystem if you mount a writable volume to `/var/cache/named` (e.g., an `emptyDir` in K8s or `--tmpfs /var/cache/named:mode=1777` with Docker and Podman).
 
 | Metric       | Value                           |
 | :----------: | :-----------------------------: |

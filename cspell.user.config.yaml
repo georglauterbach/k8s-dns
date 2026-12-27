@@ -8,4 +8,5 @@ ignoreWords:
   - dotenv
   - nxdomain
   - opencontainers
+  - rndc
   - spamhaus

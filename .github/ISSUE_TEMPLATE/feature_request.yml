@@ -3,9 +3,7 @@ name: Feature Request
 description: File a feature request
 title: '[FEATURE REQUEST] '
 labels:
-  - kind/feature
-  - meta/needs triage
-  - priority/low
+  - meta::needs triage
 
 body:
   - type: markdown

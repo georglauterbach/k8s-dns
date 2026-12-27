@@ -3,6 +3,19 @@ name: Build the Container Image
 
 on: # yamllint disable-line rule:truthy
   workflow_call:
+  pull_request:
+    paths:
+      - .dockerignore
+      - .github/scripts/test_image.sh
+      - .github/workflows/generic_build.yml
+      - Containerfile
+      - scripts/**
+      - configuration/**
+
+concurrency:
+  # `github.workflow` is the calling workflow when this one is called
+  group: build-image-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -27,6 +40,10 @@ jobs:
           file: Containerfile
           platforms: linux/amd64
           push: false
-          provenance: true
+          load: true # Required to test the image
+          tags: k8s-dns:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Test image
+        run: .github/scripts/test_image.sh k8s-dns:test

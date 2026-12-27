@@ -30,3 +30,7 @@ switch_case_indent       = true
 space_redirects          = false
 keep_padding             = false
 function_next_line       = false
+
+[{Container,Docker}file]
+indent_size              = 4
+tab_width                = 4
