@@ -8,6 +8,9 @@ All notable changes to this project will be documented in this file. The format 
 >
 > Changes in this section have not been released yet.
 
+- **Updated**
+  - updated Alpine (base image) from 3.25.0 to 3.25.1
+
 ## [0.8.0] - 2026-12-27
 
 - **Changed**
