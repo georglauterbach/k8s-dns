@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file. The format 
 >
 > Changes in this section have not been released yet.
 
+## [0.8.0] - 2026-12-27
+
 - **Changed**
   - `configuration/named.conf` now enables DNSSEC validation
   - documented that a read-only root filesystem needs a writable volume at `/var/cache/named`
@@ -102,3 +104,4 @@ All notable changes to this project will be documented in this file. The format 
 [0.6.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.6.0
 [0.6.1]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.6.1
 [0.7.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.7.0
+[0.8.0]: https://github.com/georglauterbach/k8s-dns/releases/tag/v0.8.0
