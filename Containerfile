@@ -17,8 +17,11 @@ LABEL org.opencontainers.image.version="${VCS_VERSION}"
 
 WORKDIR /
 
+# The `bind` package generates `rndc.key` during installation. Published
+# with the image, everyone would share this key.
 # hadolint ignore=DL3018
 RUN apk add --no-cache bind bind-tools            \
+    && rm -f /etc/bind/rndc.key                   \
     && mkdir -p /etc/bind/       /var/cache/named \
     && chown -R ${USER}:${GROUP} /var/cache/named
 

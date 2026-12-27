@@ -14,6 +14,8 @@ All notable changes to this project will be documented in this file. The format 
 - **Added**
   - CI starts the image and checks that `named` answers
   - Dependabot updates the base image again
+- **Removed**
+  - the image no longer contains an `rndc.key`; mount your own to use `rndc`
 - **Fixed**
   - the image contains the default `named.conf` again
   - `user_patches_main` is now called when the user script defines it
